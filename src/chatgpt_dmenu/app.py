@@ -54,7 +54,7 @@ class ChatGPTDMenuApp:
         if choice in ["Business Email", "Slack Message"]:
             audience = self.get_dmenu_or_custom("audiences", "Target Audience:")
             tone = self.get_dmenu_or_custom("tones", "Tone:")
-            if choice in ["Business Email"]:
+            if choice == "Business Email":
                 person = self.get_dmenu_or_custom("persons", "Person to address:")
                 logger.debug(
                     "User inputs - Audience: %s, Tone: %s, Person: %s",

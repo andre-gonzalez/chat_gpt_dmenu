@@ -40,6 +40,7 @@ ignore = [
   "ANN102",  # Missing type annotation for cls
   "D",       # pydocstyle docstring checks (optional)
   "COM812",  # Conflicts with black
+  "CPY",     # No copyright notice in each file
   "S603",    # For this project it makes sense igonring this, all input is validated
   "TRY301",  # Not necessary for this simple project
 ]
