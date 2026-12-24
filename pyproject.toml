@@ -5,7 +5,7 @@ description = "A dmenu wrapper for ChatGPT with context-based prompts"
 authors = [{ name = "André Gonzalez", email = "lopescg@gmail.com" }]
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 dependencies = [
     "openai>=1.0.0",
     "pyyaml",
@@ -15,7 +15,7 @@ dependencies = [
 chatgpt-dmenu = "chatgpt_dmenu.main:main"
 
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
@@ -36,8 +36,6 @@ fix = true
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
-  "ANN101",  # Missing type annotation for self
-  "ANN102",  # Missing type annotation for cls
   "D",       # pydocstyle docstring checks (optional)
   "COM812",  # Conflicts with black
   "CPY",     # No copyright notice in each file

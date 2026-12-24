@@ -1,0 +1,20 @@
+# The Python dependencies are not here: pyproject.toml sets only minimum
+# versions, so an installation always gets the newest ones. A higher minimum
+# would break the NixOS package, which uses the versions of nixpkgs.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pre-commit
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      pre-commit:
+        patterns: ["*"]
