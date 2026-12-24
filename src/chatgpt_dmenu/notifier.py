@@ -1,4 +1,5 @@
 import logging
+import os
 import shutil
 import subprocess
 import tempfile
@@ -18,6 +19,9 @@ class Notifier:
 
     def __init__(self, config: ConfigLoader) -> None:
         self.terminal: str = str(config.get("terminal", "alacritty"))
+        if os.environ.get("WAYLAND_DISPLAY"):
+            # The terminal in the configuration can be an X11 program (st)
+            self.terminal = os.environ.get("TERMINAL") or self.terminal
 
     def popup(self, text: str) -> None:
         """
@@ -33,7 +37,11 @@ class Notifier:
             tmp.write(text)
             tmp_path = tmp.name
 
-        subprocess.Popen([self.terminal, "-e", "nvim", tmp_path])
+        # A new session: in dwl, the terminal does not get the access to the
+        # clipboard and the menu that this program has.
+        subprocess.Popen(
+            [self.terminal, "-e", "nvim", tmp_path], start_new_session=True
+        )
 
     @staticmethod
     def notify(summary: str, body: str) -> None:

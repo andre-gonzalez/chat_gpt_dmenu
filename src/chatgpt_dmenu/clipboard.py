@@ -1,4 +1,5 @@
 import logging
+import os
 import shutil
 import subprocess
 
@@ -6,20 +7,25 @@ logger = logging.getLogger(__name__)
 
 
 class Clipboard:
-    """Handles clipboard interaction using xclip."""
+    """Handles clipboard interaction using xclip, or wl-clipboard in Wayland."""
 
     def __init__(self) -> None:
-        xclip = shutil.which("xclip")
-        if xclip is None:
-            msg = "xclip not found in PATH"
-            raise FileNotFoundError(msg)
-        self.xclip: str = xclip
+        if os.environ.get("WAYLAND_DISPLAY"):
+            self.get_command = ["wl-paste", "--no-newline"]
+            self.set_command = ["wl-copy"]
+        else:
+            self.get_command = ["xclip", "-selection", "clipboard", "-o"]
+            self.set_command = ["xclip", "-selection", "clipboard"]
+        for tool in (self.get_command[0], self.set_command[0]):
+            if shutil.which(tool) is None:
+                msg = f"{tool} not found in PATH"
+                raise FileNotFoundError(msg)
 
     def get(self) -> str:
         """Gets the current clipboard contents."""
         logger.debug("Reading from clipboard...")
         result = subprocess.run(
-            [self.xclip, "-selection", "clipboard", "-o"],
+            self.get_command,
             stdout=subprocess.PIPE,
             check=False,
         )
@@ -33,6 +39,4 @@ class Clipboard:
             text (str): Text to copy to clipboard.
         """
         logger.debug("Writing to clipboard...")
-        subprocess.run(
-            [self.xclip, "-selection", "clipboard"], input=text.encode(), check=False
-        )
+        subprocess.run(self.set_command, input=text.encode(), check=False)

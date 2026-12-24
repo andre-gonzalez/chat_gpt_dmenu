@@ -34,7 +34,7 @@ Whether you're rewriting emails, brainstorming, summarizing content, or translat
 Make sure you have the following dependencies installed:
 
 - Python 3.10+
-- `dmenu`, `xclip`, `nvim`, and a terminal like `alacritty`
+- `dmenu`, `xclip` (or `wl-clipboard` in Wayland), `nvim`, and a terminal like `alacritty`. In Wayland, `$TERMINAL` replaces the terminal of the configuration
 - [OpenAI API Key](https://platform.openai.com/account/api-keys)
 
 Then, clone and install the project:
