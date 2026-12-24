@@ -45,9 +45,9 @@ class DMenuUI:
         """
         result = subprocess.run(
             [self.dmenu, "-p", prompt],
-            input=b"",
+            input="",
             stdout=subprocess.PIPE,
             text=True,
             check=False,
         )
-        return result.stdout.decode().strip()
+        return result.stdout.strip()

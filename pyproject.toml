@@ -43,6 +43,9 @@ ignore = [
   "TRY301",  # Not necessary for this simple project
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["INP001", "S101"]  # No package, and pytest uses assert
+
 [tool.ruff.format]
 # Let black handle string formatting
 quote-style = "double"
@@ -66,4 +69,5 @@ dev = [
   "mypy",
   "isort",
   "types-PyYAML",
+  "pytest",
 ]
